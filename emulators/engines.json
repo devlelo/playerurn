@@ -12,14 +12,20 @@
       "status": "wired"
     },
     "SEGA": {
-      "engine": "Sandopolis",
-      "project": "https://github.com/pixel-clover/sandopolis",
-      "license": "MIT",
-      "integration": "same-origin-reverse-proxy",
-      "route": "/engines/sega/index.html",
-      "gameFileInput": "#rom-input",
-      "offline": "runtime-assets-cached-after-first-online-load",
-      "status": "wired-with-alpha-compatibility-warning"
+      "engine": "EmulatorJS · Genesis Plus GX",
+      "project": "https://github.com/EmulatorJS/EmulatorJS",
+      "license": "GPL-3.0",
+      "integration": "in-app-core",
+      "route": "#player",
+      "gameFileInput": "Playerun local library",
+      "cores": {
+        "Mega Drive": "segaMD",
+        "Master System": "segaMS",
+        "Game Gear": "segaGG",
+        "SG-1000": "segaMS"
+      },
+      "offline": "emulator runtime requires first online load",
+      "status": "configured"
     },
     "HTML": {
       "engine": "Playerun HTML5 Sandbox",
@@ -36,9 +42,8 @@
     }
   },
   "notes": [
-    "PSP uses PPSSPP WebAssembly; Sega uses Sandopolis; PlayStation 1 uses the PSX core in EmulatorJS.",
-    "Each emulator has a dedicated Playerun page and a platform-specific folder in the selected game directory.",
-    "Online downloads are stored in IndexedDB and optionally copied to the matching folder when folder access is granted.",
-    "First-time emulator assets require internet. ROMs and BIOS files are not bundled."
+    "PSP uses PPSSPP WebAssembly; Sega and PlayStation 1 use EmulatorJS with platform-specific cores.",
+    "Sega games run inside the Playerun player; no external Sandopolis page is opened.",
+    "Online emulator runtime assets require internet on first load. ROMs and BIOS files are not bundled."
   ]
 }
