@@ -115,7 +115,7 @@ function dbPut(item){return new Promise((resolve,reject)=>{const tx=db.transacti
 function dbDelete(id){return new Promise((resolve,reject)=>{const tx=db.transaction("roms","readwrite");tx.objectStore("roms").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 function getSavedFolder(){return new Promise((resolve,reject)=>{const r=db.transaction("settings","readonly").objectStore("settings").get("games-folder");r.onsuccess=()=>resolve(r.result?.value||null);r.onerror=()=>reject(r.error)})}
 function saveFolder(handle){return new Promise((resolve,reject)=>{const tx=db.transaction("settings","readwrite");tx.objectStore("settings").put({id:"games-folder",value:handle});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-function isGameFile(name){return /\.(nes|unf|sfc|smc|gba|gb|gbc|md|gen|smd|bin|32x|sms|gg|sg|n64|z64|v64|nds|iso|cue|chd|pbp|cso|html|htm)$/i.test(name)}
+function isGameFile(name){return /\.(nes|unf|sfc|smc|gba|gb|gbc|md|gen|smd|bin|32x|sms|gg|sg|n64|z64|v64|nds|iso|cue|chd|pbp|cso|img|mdf|toc|ccd|m3u|html|htm)$/i.test(name)}
 async function folderPermission(write){const opts=write?{mode:"readwrite"}:{};if(await gameDir.queryPermission(opts)==="granted")return true;return await gameDir.requestPermission(opts)==="granted"}
 async function readFolder(dir,path=""){let found=[];for await(const e of dir.values()){if(e.kind==="directory"){found=found.concat(await readFolder(e,path+e.name+"/"))}else if(isGameFile(e.name)){found.push({file:await e.getFile(),path:path+e.name})}}return found}
 function folderForPlatform(platform){
@@ -202,7 +202,7 @@ async function launch(game){
  $("stage").innerHTML='<div id="game" tabindex="0" style="width:100%;height:100%;min-height:420px;background:#000;outline:none"></div>';
  $("player").classList.add("open");$("player").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
  try{
-  if(game.file&&game.platform==="PS1"&&/\\.cue$/i.test(game.file.name)){const prepared=await preparePsxCue(game);currentRomUrl=prepared.cueUrl;psxTrackUrls=prepared.trackUrls;}
+  if(game.file&&game.platform==="PS1"&&/\.cue$/i.test(game.file.name)){const prepared=await preparePsxCue(game);currentRomUrl=prepared.cueUrl;psxTrackUrls=prepared.trackUrls;}
   else if(game.file)currentRomUrl=URL.createObjectURL(game.file);
   else if(game.rom){
    $("playerNotice").textContent="A carregar o ficheiro do jogo…";
